@@ -46,7 +46,7 @@ const notes = ["which-coast-and-when", "a-first-trip-to-sri-lanka", "the-kandy-p
     <a class="lnk" href={GUIDE}>Read the full guide: Which coast, and when <Ar /></a>
   </PageHead>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="Pick a <em>month.</em>"><p>The month on the left, the five regions on the right. Three full bars is where you want to be.</p></SecHead>
     <div class="months" role="group" aria-label="Choose a month">
       {MONTHS.map((m, i) => <button type="button" data-month aria-pressed={i === 0 ? "true" : "false"} aria-label={m.name}>{m.name.slice(0, 3)}</button>)}
@@ -71,9 +71,9 @@ const notes = ["which-coast-and-when", "a-first-trip-to-sri-lanka", "the-kandy-p
       ))
     }
     <p class="small" style="margin-top:40px;max-width:60ch">{picker.footnote}</p>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="Region <em>by region.</em>"><p>The same year, read the other way: when each part of the island is at its best, and when it is wettest.</p></SecHead>
     <ul class="rows">
       {
@@ -87,19 +87,19 @@ const notes = ["which-coast-and-when", "a-first-trip-to-sri-lanka", "the-kandy-p
       }
     </ul>
     <p style="margin-top:28px"><a class="lnk" href="/places">Every place we send people, by region <Ar /></a></p>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title={glance.heading.replace(/at a glance\.$/, "<em>at a glance.</em>")} />
     <ul class="cols3">
       {glance.notes.map((n) => <li><h3 class="h4">{n.title}</h3><p>{n.body}</p></li>)}
     </ul>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="Read this <em>before you go.</em>"><a class="lnk" href="/blog">All travel notes <Ar /></a></SecHead>
     <div class="cardgrid" style="--n:3">{notes.map((n) => <NoteCard note={n} />)}</div>
-  </section>
+  </div></section>
 
   <CloseBand photo="coconutHill" title="Tell us your dates, <em>we will pick the coast.</em>" />
 </Base>

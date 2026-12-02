@@ -64,7 +64,7 @@ megaBtns.forEach((b) => {
 if (fine && hdr) {
   hdr.addEventListener("pointerleave", () => { clearTimeout(megaT); if (mega) megaT = window.setTimeout(() => setMega(null), 220); });
   hdr.addEventListener("pointerenter", () => { if (mega) clearTimeout(megaT); });
-  $$(".navpill a, #hdr > a").forEach((a) => a.addEventListener("pointerenter", () => { if (mega) { clearTimeout(megaT); megaT = window.setTimeout(() => setMega(null), 150); } }));
+  $$(".navpill a, .hdr-in > a").forEach((a) => a.addEventListener("pointerenter", () => { if (mega) { clearTimeout(megaT); megaT = window.setTimeout(() => setMega(null), 150); } }));
 }
 hdr?.addEventListener("focusout", (e) => { if (mega && !hdr.contains(e.relatedTarget as Node | null)) setMega(null); });
 scrim?.addEventListener("click", () => setMega(null));

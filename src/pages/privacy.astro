@@ -13,7 +13,7 @@ import { privacyIntro, privacySections, privacyUpdated } from "@/data/privacy";
     <p class="small">Last updated {privacyUpdated}</p>
   </PageHead>
 
-  <article class="article wrap" style="padding-top:0">
+  <article class="wrap"><div class="container article" style="padding-top:0">
     <p class="lead">{privacyIntro}</p>
     {
       privacySections.map((s) => (
@@ -28,5 +28,5 @@ import { privacyIntro, privacySections, privacyUpdated } from "@/data/privacy";
         </section>
       ))
     }
-  </article>
+  </div></article>
 </Base>

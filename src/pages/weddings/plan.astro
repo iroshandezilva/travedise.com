@@ -23,24 +23,24 @@ const enquire = "/plan-your-trip?tour=Wedding";
     </div>
   </PageHead>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="What to <em>tell us.</em>"><p>Share what you know. We can work out the rest together, and a rough answer to any of these is enough to start.</p></SecHead>
     <ul class="also">{WED_TELL.map(([b, s]) => <li><b>{b}</b><span>{s}</span></li>)}</ul>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="What happens <em>next.</em>" />
     <ol class="cols3">{WED_NEXT.map(([t, d]) => <li><h3 class="h4">{t}</h3><p>{d}</p></li>)}</ol>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="Talk to our <em>wedding team.</em>"><p>If you would rather talk it through first, call or write. The person who answers is the person who plans the wedding.</p></SecHead>
     <dl class="facts" style="--fc:3">
       {CONTACT.phones.map((p) => <div><dt>{p.label}</dt><dd><a href={`tel:${p.tel}`}>{p.number}</a></dd></div>)}
       <div><dt>Email</dt><dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>
     </dl>
     <div class="plan-cta"><a class="btn ink big" href={enquire}>Start your wedding enquiry <Ar /></a><p class="micro">{MICRO}</p></div>
-  </section>
+  </div></section>
 
   <CloseBand photo="beachCouple" title="Somewhere <em>warm.</em>" cta="Start your wedding enquiry" href={enquire} />
 </Base>

@@ -21,7 +21,7 @@ import { FAQ_WEDDINGS, WED_ARRANGE, WED_GO, WED_PLACES, WED_WEEK } from "@/data/
     <a class="btn light" href="/weddings/plan">Plan a wedding <Ar /></a>
   </PageHero>
 
-  <section class="sect wrap">
+  <section class="sect wrap"><div class="container">
     <p class="statement" style="margin-bottom:clamp(56px,7vw,96px)">The ceremony is one afternoon. <em>The rest is a week of travel</em> for the people you love, and we plan that too.</p>
     <div class="cardgrid" style="--n:3">
       {
@@ -35,24 +35,24 @@ import { FAQ_WEDDINGS, WED_ARRANGE, WED_GO, WED_PLACES, WED_WEEK } from "@/data/
         ))
       }
     </div>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="Where to <em>say it.</em>"><p>A few of the places we know well. Each comes with rooms nearby for guests.</p></SecHead>
     <ul class="rows">{WED_PLACES.map(([k, v, w]) => <li><span class="k">{k}</span><span class="v">{v}</span><span class="w">{w}</span></li>)}</ul>
-  </section>
+  </div></section>
 
   <Band photo="groupLong" pos="50% 62%" title="Everyone <em>gets there.</em>" text="Airport pick-ups, a coach between hotels and a tuk-tuk to dinner. We plan the guests’ travel as carefully as the day." />
 
-  <section class="sect wrap">
+  <section class="sect wrap"><div class="container">
     <SecHead title="What <em>we arrange.</em>" />
     <ul class="also">{WED_ARRANGE.map(([b, s]) => <li><b>{b}</b><span>{s}</span></li>)}</ul>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="A wedding <em>week.</em>"><p>An example for a beach wedding with forty guests. Yours will differ.</p></SecHead>
     <ol class="week">{WED_WEEK.map(([d, t, p]) => <li><span class="dy">{d}</span><h3 class="h4">{t}</h3><p>{p}</p></li>)}</ol>
-  </section>
+  </div></section>
 
   <Faq title="Wedding <em>questions.</em>" items={FAQ_WEDDINGS} />
 

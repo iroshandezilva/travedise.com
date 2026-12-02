@@ -9,9 +9,9 @@ const { photo, pos, title, text, id } = Astro.props;
 <section class="band anchor" id={id}>
   <Frame bg photo={photo} pos={pos} />
   <div class="scrim"></div>
-  <div class="band-copy wrap">
+  <div class="band-copy wrap"><div class="container">
     <h2 class="h1" set:html={title} />
     {text && <p>{text}</p>}
     {Astro.slots.has("default") && <div class="acts"><slot /></div>}
-  </div>
+  </div></div>
 </section>

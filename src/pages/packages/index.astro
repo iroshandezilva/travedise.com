@@ -25,7 +25,7 @@ const LENGTHS: [string, string][] = [
 >
   <PageHead title="Tour <em>packages.</em>" lede="Every tour is private, and every tour is a starting point. Pick the one that is closest, then we change it to fit." />
 
-  <section class="wrap" style="padding-bottom:clamp(88px,11vw,160px)" aria-label="All tours">
+  <section class="wrap" style="padding-bottom:clamp(88px,11vw,160px)" aria-label="All tours"><div class="container">
     <div class="filters" data-filter-root="#tourList" data-word="tour">
       <div class="f-row" role="group" aria-labelledby="f-type">
         <b id="f-type">Trip type</b>
@@ -60,16 +60,16 @@ const LENGTHS: [string, string][] = [
         <a class="btn ink" href="/plan-your-trip">Ask for a tailor-made trip <Ar /></a>
       </div>
     </div>
-  </section>
+  </div></section>
 
   <Band photo="teaAerial" title="Nothing quite <em>right?</em>" text="Most of our trips are written from scratch. Tell us the dates, who is coming and what you care about.">
     <a class="btn light" href="/plan-your-trip">Ask for a tailor-made trip <Ar /></a>
   </Band>
 
-  <section class="sect wrap">
+  <section class="sect wrap"><div class="container">
     <SecHead title="How planning <em>works.</em>" />
     <Steps items={STEPS} />
-  </section>
+  </div></section>
 
   <Faq title="About <em>the tours.</em>" items={FAQ_GENERAL} />
 

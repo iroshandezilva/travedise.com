@@ -27,6 +27,7 @@ const back = `<svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M
 ---
 
 <header class="hdr" id="hdr">
+  <div class="container hdr-in">
   <a href="/" aria-label="Travedise home"><Wordmark /></a>
   <div class="hdr-r">
     <nav class="navpill" aria-label="Main">
@@ -50,11 +51,12 @@ const back = `<svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M
     <a class="btn ink" href="/plan-your-trip">Plan your trip</a>
     <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="Open the menu"><span class="mb-i" aria-hidden="true"></span></button>
   </div>
+  </div>
 
   {
     MEGA.map((s) => (
       <div class="mega" id={`mega-${s.id}`} data-mega={s.id} inert>
-        <div class="mega-cols">
+        <div class="wrap mega-body"><div class="container mega-cols">
           <div class="mega-list">
             <p class="mega-eye">{s.label}</p>
             <ul>
@@ -97,8 +99,8 @@ const back = `<svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M
               </figure>
             </div>
           ))}
-        </div>
-        <div class="mega-foot">
+        </div></div>
+        <div class="wrap mega-foot"><div class="container mega-foot-in">
           <p>{MICRO}</p>
           <div>
             <a href={`tel:${phone.tel}`}>{phone.number}</a>
@@ -106,6 +108,7 @@ const back = `<svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M
               Plan your trip <Ar />
             </a>
           </div>
+        </div>
         </div>
       </div>
     ))

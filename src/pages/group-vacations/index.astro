@@ -22,7 +22,7 @@ import { FAQ_GROUPS, GROUP_SIZES, GROUP_STEPS } from "@/data/services-pages";
     <a class="btn light" href="/plan-your-trip">Plan a group trip <Ar /></a>
   </PageHero>
 
-  <section class="sect wrap">
+  <section class="sect wrap"><div class="container">
     <SecHead title="Who we <em>plan for.</em>" />
     <ul class="tlist">
       {
@@ -38,19 +38,19 @@ import { FAQ_GROUPS, GROUP_SIZES, GROUP_STEPS } from "@/data/services-pages";
         ))
       }
     </ul>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="Size <em>and vehicle.</em>"><p>One vehicle where we can, so the group travels together.</p></SecHead>
     <ul class="rows">{GROUP_SIZES.map((s) => <li><span class="k">{s.k}</span><span class="v">{s.v}</span><span class="w"><a href={s.href}>{s.w}</a></span></li>)}</ul>
-  </section>
+  </div></section>
 
   <Band photo="teaAerial" title="One plan, <em>many people.</em>" text="Rooming lists, dietary needs, who shares with whom and who pays for what. We keep it in one place and send each person what they need." />
 
-  <section class="sect wrap">
+  <section class="sect wrap"><div class="container">
     <SecHead title="How group <em>planning works.</em>" />
     <Steps items={GROUP_STEPS} />
-  </section>
+  </div></section>
 
   <Faq title="Group <em>questions.</em>" items={FAQ_GROUPS} />
 
