@@ -1,7 +1,18 @@
 ---
-/** The site header: transparent over a photo hero, white once you scroll past it (see site.ts). */
+/**
+ * The site header: transparent over a photo hero, white once you scroll past it.
+ *
+ * Desktop (above 1060px): Destinations, Tours and Services open a mega menu. Hover or focus an
+ * item on the left to swap the links and photo beside it. Figma: "Mega menu draft 2" (805:6991).
+ * Phones and tablets: the menu button opens a full-screen drill-down menu with up to three
+ * levels and no photos. Figma: "Phone nav · Mega menu draft 2 · drill-down" (817:7252).
+ * Both read src/data/nav.ts; the behaviour is in src/scripts/site.ts.
+ */
 import Wordmark from "./Wordmark.astro";
-import { SOON } from "@/data/site";
+import Frame from "./Frame.astro";
+import Ar from "./Ar.astro";
+import { MEGA, NAV_LINKS } from "@/data/nav";
+import { CONTACT, MICRO } from "@/data/site";
 
 interface Props {
   /** Which top-level section the page belongs to, for aria-current. */
@@ -9,44 +20,177 @@ interface Props {
 }
 const { section = "" } = Astro.props;
 const cur = (s: string) => (section === s ? "page" : undefined);
-const chev = `<svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const phone = CONTACT.phones.find((p) => p.number.startsWith("+94")) ?? CONTACT.phones[0]!;
+const chev = `<svg class="chev" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const circ = `<span class="circ" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+const back = `<svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M7 1 3 5l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 ---
 
 <header class="hdr" id="hdr">
   <a href="/" aria-label="Travedise home"><Wordmark /></a>
   <div class="hdr-r">
     <nav class="navpill" aria-label="Main">
-      <div class="nav-i" data-dd>
-        <button type="button" aria-expanded="false" aria-controls="dd-dest" class:list={[{ cur: section === "destinations" }]}>Destinations <Fragment set:html={chev} /></button>
-        <div class="dd" id="dd-dest">
-          <a href="/destinations/sri-lanka"><b>Sri Lanka</b><span>Culture, hills, two coasts and the parks</span></a>
-          <a href="/destinations/maldives"><b>The Maldives</b><span>Atolls, reefs and a villa over the water</span></a>
-          <a href="/destinations"><b>All destinations</b><span>Including how to combine them</span></a>
-          <div class="soon">Coming soon: {SOON.join(", ")}</div>
-        </div>
-      </div>
-      <div class="nav-i"><a href="/packages" aria-current={cur("tours")}>Tours</a></div>
-      <div class="nav-i" data-dd>
-        <button type="button" aria-expanded="false" aria-controls="dd-svc" class:list={[{ cur: section === "services" }]}>Services <Fragment set:html={chev} /></button>
-        <div class="dd" id="dd-svc">
-          <a href="/services"><b>All services</b><span>What we plan, and how</span></a>
-          <a href="/packages"><b>Tailor-made trips</b><span>Private tours, changed to suit you</span></a>
-          <a href="/weddings"><b>Weddings</b><span>Beach weddings, elopements, vow renewals</span></a>
-          <a href="/group-vacations"><b>Group trips</b><span>Retreats, reunions and clubs</span></a>
-          <a href="/vehicles"><b>Vehicles and drivers</b><span>From a tuk-tuk to a 45-seat coach</span></a>
-        </div>
-      </div>
-      <div class="nav-i"><a href="/blog" aria-current={cur("notes")}>Travel notes</a></div>
-      <div class="nav-i"><a href="/about" aria-current={cur("about")}>About</a></div>
+      {
+        MEGA.map((s) => (
+          <div class="nav-i">
+            <button type="button" aria-expanded="false" aria-controls={`mega-${s.id}`} data-mega-btn={s.id} class:list={[{ cur: section === s.section }]}>
+              {s.label} <Fragment set:html={chev} />
+            </button>
+          </div>
+        ))
+      }
+      {
+        NAV_LINKS.map((l) => (
+          <div class="nav-i">
+            <a href={l.href} aria-current={cur(l.section)}>{l.label}</a>
+          </div>
+        ))
+      }
     </nav>
     <a class="btn ink" href="/plan-your-trip">Plan your trip</a>
-    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav">Menu</button>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="Open the menu"><span class="mb-i" aria-hidden="true"></span></button>
   </div>
+
+  {
+    MEGA.map((s) => (
+      <div class="mega" id={`mega-${s.id}`} data-mega={s.id} inert>
+        <div class="mega-cols">
+          <div class="mega-list">
+            <p class="mega-eye">{s.label}</p>
+            <ul>
+              {s.items.map((it, i) => (
+                <li>
+                  <a class:list={["mega-pi", { on: i === 0 }]} href={it.href} data-pv={`pv-${s.id}-${it.id}`}>
+                    <span>{it.name}</span>
+                    <Fragment set:html={circ} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {s.note && <p class="mega-note">{s.note}</p>}
+            <a class="mega-all" href={s.all.href}>
+              {s.all.label} <Ar />
+            </a>
+          </div>
+          {s.items.map((it, i) => (
+            <div class="mega-pv" id={`pv-${s.id}-${it.id}`} hidden={i !== 0}>
+              <div class="mega-sub">
+                <p class="mega-sub-n">{it.name}</p>
+                <p class="mega-sub-l">{it.line}</p>
+                <ul>
+                  {it.links.map((l) => (
+                    <li>
+                      <a href={l.href}>
+                        <span>{l.label}</span>
+                        {l.meta && <span class="meta">{l.meta}</span>}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <figure class="mega-ph">
+                <Frame photo={it.photo} sizes="(min-width: 1440px) 432px, 30vw" widths={[480, 864]} />
+                <figcaption>
+                  <span>{it.caption}</span>
+                  {it.captionMeta && <span class="meta">{it.captionMeta}</span>}
+                </figcaption>
+              </figure>
+            </div>
+          ))}
+        </div>
+        <div class="mega-foot">
+          <p>{MICRO}</p>
+          <div>
+            <a href={`tel:${phone.tel}`}>{phone.number}</a>
+            <a class="go-ink" href="/plan-your-trip">
+              Plan your trip <Ar />
+            </a>
+          </div>
+        </div>
+      </div>
+    ))
+  }
 </header>
-<nav class="mnav" id="mnav" aria-label="Menu" hidden>
-  <div><p class="mnav-h">Destinations</p><a href="/destinations/sri-lanka">Sri Lanka</a><a href="/destinations/maldives">The Maldives</a><a href="/destinations">All destinations</a></div>
-  <div><p class="mnav-h">Tours</p><a href="/packages">All tour packages</a><a href="/when-to-go">When to go</a></div>
-  <div><p class="mnav-h">Services</p><a href="/services">All services</a><a href="/weddings">Weddings</a><a href="/group-vacations">Group trips</a><a href="/vehicles">Vehicles and drivers</a></div>
-  <div><p class="mnav-h">Travedise</p><a href="/blog">Travel notes</a><a href="/about">About us</a><a href="/faq">Questions</a></div>
-  <div class="acts"><a class="btn ink" href="/plan-your-trip">Plan your trip <span class="ar" aria-hidden="true">→</span></a></div>
-</nav>
+<div class="mega-scrim" id="megaScrim" aria-hidden="true"></div>
+
+<div class="mnav" id="mnav" hidden>
+  <div class="mnav-body" id="mnavBody">
+    <nav class="mlv" id="mlv-root" data-lv aria-label="Menu">
+      <ul class="mrows">
+        {
+          MEGA.map((s) => (
+            <li>
+              <button type="button" class="mrow top" data-go={`mlv-${s.id}`} aria-expanded="false" aria-controls={`mlv-${s.id}`}>
+                <span>{s.label}</span>
+                <Fragment set:html={circ} />
+              </button>
+            </li>
+          ))
+        }
+        {
+          NAV_LINKS.map((l) => (
+            <li>
+              <a class="mrow top" href={l.href} aria-current={cur(l.section)}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mtalk">
+        <p>Talk to a planner</p>
+        {[...CONTACT.phones].reverse().map((p) => <a href={`tel:${p.tel}`}>{p.number}</a>)}
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+      </div>
+    </nav>
+    {
+      MEGA.map((s) => (
+        <>
+          <div class="mlv" id={`mlv-${s.id}`} data-lv data-parent="mlv-root" role="group" aria-label={s.label} hidden>
+            <button type="button" class="mback" data-back aria-label="Back to the menu">
+              <Fragment set:html={back} /> Menu
+            </button>
+            <p class="mega-eye">{s.label}</p>
+            <ul class="mrows">
+              {s.items.map((it) => (
+                <li>
+                  <button type="button" class="mrow sub" data-go={`mlv-${s.id}-${it.id}`} aria-expanded="false" aria-controls={`mlv-${s.id}-${it.id}`}>
+                    <span>{it.name}</span>
+                    <Fragment set:html={circ} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {s.note && <p class="mega-note">{s.note}</p>}
+            <a class="mega-all" href={s.all.href}>
+              {s.all.label} <Ar />
+            </a>
+          </div>
+          {s.items.map((it) => (
+            <div class="mlv" id={`mlv-${s.id}-${it.id}`} data-lv data-parent={`mlv-${s.id}`} role="group" aria-label={it.name} hidden>
+              <button type="button" class="mback" data-back aria-label={`Back to ${s.label}`}>
+                <Fragment set:html={back} /> {s.label}
+              </button>
+              <p class="mlv-t">{it.name}</p>
+              <p class="mlv-l">{it.line}</p>
+              <ul class="msub">
+                {it.links.map((l) => (
+                  <li>
+                    <a href={l.href}>
+                      <span>{l.label}</span>
+                      {l.meta && <span class="meta">{l.meta}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </>
+      ))
+    }
+  </div>
+  <div class="mnav-foot">
+    <a class="btn ink" href="/plan-your-trip">Plan your trip <Ar /></a>
+    <p class="micro">{MICRO}</p>
+  </div>
+</div>
