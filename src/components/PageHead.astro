@@ -4,8 +4,8 @@ interface Props { title: string; lede?: string }
 const { title, lede } = Astro.props;
 ---
 
-<header class="page-head wrap">
+<header class="wrap"><div class="container page-head">
   <h1 class="h1 intro"><span class="ln"><span set:html={title} /></span></h1>
   {lede && <p class="lede">{lede}</p>}
   <slot />
-</header>
+</div></header>

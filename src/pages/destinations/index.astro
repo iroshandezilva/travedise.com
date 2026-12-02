@@ -51,7 +51,7 @@ const soon: [string, string][] = [
 >
   <PageHead title="Where we <em>go.</em>" lede="Two countries now, three more being planned. Each has its own tours, planned by the same team in Galle and Bundeena." />
 
-  <section class="wrap dests" style="padding-bottom:clamp(88px,11vw,160px)">
+  <section class="wrap" style="padding-bottom:clamp(88px,11vw,160px)"><div class="container dests">
     {
       rows.map((d, i) => (
         <div class:list={["split", { r: i % 2 === 1 }]}>
@@ -77,13 +77,13 @@ const soon: [string, string][] = [
         </div>
       ))
     }
-  </section>
+  </div></section>
 
   <Band photo="mvHouses" title="Both, <em>in one trip.</em>" text="Ten days on the island, then a few slow ones on an atoll. A short flight joins them, and we plan the whole thing as one.">
     <a class="btn light" href="/plan-your-trip?tour=Sri%20Lanka%20and%20the%20Maldives">Ask about both <Ar /></a>
   </Band>
 
-  <section class="sect wrap">
+  <section class="sect wrap"><div class="container">
     <SecHead title="Coming <em>soon.</em>"><p>We are planning these now. Tell us if you want to hear first.</p></SecHead>
     <div class="soon-grid">
       {
@@ -96,7 +96,7 @@ const soon: [string, string][] = [
         ))
       }
     </div>
-  </section>
+  </div></section>
 
   <CloseBand photo="trainRed" title="Not sure <em>where yet?</em>" cta="Ask us" />
 </Base>

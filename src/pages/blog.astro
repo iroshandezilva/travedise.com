@@ -15,7 +15,7 @@ import { NOTES } from "@/data/site";
 >
   <PageHead title="Travel <em>notes.</em>" lede="Short, practical notes from the people who plan the trips: what to book early, what to skip, and which coast in which month." />
 
-  <section class="wrap" style="padding-bottom:clamp(88px,11vw,160px)" aria-label="All travel notes">
+  <section class="wrap" style="padding-bottom:clamp(88px,11vw,160px)" aria-label="All travel notes"><div class="container">
     <div data-filter-root="#notesGrid" data-word="note">
       <div class="filters">
         <div class="f-row" role="group" aria-label="Topic">
@@ -29,7 +29,7 @@ import { NOTES } from "@/data/site";
         {NOTES.map((n, i) => <NoteCard note={n} eager={i === 0} />)}
       </div>
     </div>
-  </section>
+  </div></section>
 
   <CloseBand photo="teaMist" title="Questions <em>we haven’t answered?</em>" cta="Ask us" />
 </Base>

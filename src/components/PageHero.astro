@@ -9,9 +9,9 @@ const { photo, pos, title, lede, short = false } = Astro.props;
 <section class:list={["phero", { short }]}>
   <Frame bg photo={photo} pos={pos} eager />
   <div class="hero-shade"></div>
-  <div class="phero-copy wrap">
+  <div class="phero-copy wrap"><div class="container">
     <h1 class="d0 intro"><span class="ln"><span set:html={title} /></span></h1>
     {lede && <p class="lede">{lede}</p>}
     {Astro.slots.has("default") && <div class="acts"><slot /></div>}
-  </div>
+  </div></div>
 </section>

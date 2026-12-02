@@ -80,16 +80,16 @@ const jsonLd = {
     <a class="btn light" href={ask}>Ask about this tour <Ar /></a>
   </PageHero>
 
-  <section class="wrap" style="padding-top:clamp(40px,5vw,64px)" aria-label="The tour at a glance">
+  <section class="wrap" style="padding-top:clamp(40px,5vw,64px)" aria-label="The tour at a glance"><div class="container">
     <dl class="facts" style="--fc:4">
       <div><dt>Length</dt><dd>{tour.days} days<small>{nights} nights, private and tailor-made</small></dd></div>
       <div><dt>Route</dt><dd>{stops.length} stops<small>{stops.map((s) => s.place).join(" · ")}</small></dd></div>
       <div><dt>Best months</dt><dd>{bestMain.replace(/ on this route/, "").trim()}{bestDetail && <small>{bestDetail}</small>}</dd></div>
       <div><dt>Price</dt><dd>From US$ {tour.price}<small>Per person, sharing a room</small></dd></div>
     </dl>
-  </section>
+  </div></section>
 
-  <section class="sect wrap tight">
+  <section class="sect wrap tight"><div class="container">
     <div class="pk-layout">
       <div class="pk-main">
         <div class="pk-block">
@@ -159,18 +159,18 @@ const jsonLd = {
         </div>
       </aside>
     </div>
-  </section>
+  </div></section>
 
   <Band photo={bandPhoto} title="Change <em>any of it.</em>" text="Add a night in the hills, swap a hotel, slow the pace for children or join this tour to another. The first route and price are free.">
     <a class="btn light" href={ask}>Ask about this tour <Ar /></a>
   </Band>
 
-  <section class="sect wrap">
+  <section class="sect wrap"><div class="container">
     <SecHead title="Other tours <em>to start from.</em>"><a class="lnk" href="/packages">All tours <Ar /></a></SecHead>
     <div class="cardgrid" style="--n:3">
       {others.map((o) => <TourCard tour={o} />)}
     </div>
-  </section>
+  </div></section>
 
   <Faq title="About <em>this tour.</em>" items={FAQ_GENERAL} />
 

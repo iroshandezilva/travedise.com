@@ -25,7 +25,7 @@ const offices: { title: string; photo: PhotoKey | null; address: string; phone: 
 >
   <PageHead title="A small team <em>on two coasts.</em>" lede="We plan trips to Sri Lanka and the Maldives from a desk in Galle and one in Bundeena, New South Wales. The person you first write to plans your trip." />
 
-  <section class="wrap" style="padding-bottom:clamp(88px,11vw,160px)">
+  <section class="wrap" style="padding-bottom:clamp(88px,11vw,160px)"><div class="container">
     <div class="split">
       <div class="a"><Frame photo="traveller" pos="50% 40%" eager sizes="(max-width: 860px) 100vw, 50vw" /></div>
       <div class="b">
@@ -34,24 +34,24 @@ const offices: { title: string; photo: PhotoKey | null; address: string; phone: 
         <a class="btn ink" href="/plan-your-trip">Talk to our team <Ar /></a>
       </div>
     </div>
-  </section>
+  </div></section>
 
   <Band photo="teaMist" title="How we <em>plan.</em>" text="Four rules we hold to, even when a longer itinerary would sell better." />
 
-  <section class="sect wrap">
+  <section class="sect wrap"><div class="container">
     <div class="princ">
       {PRINCIPLES.map(([t, b]) => <div><h3 class="h3">{t}</h3><p>{b}</p></div>)}
     </div>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <h2 class="visually-hidden">What you can count on</h2>
     <ul class="proof">
       {PROOF.map(([t, d]) => <li><h3 class="h4">{t}</h3><p>{d}</p></li>)}
     </ul>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="Two <em>offices.</em>"><p>Write to either. The same team answers, and the person who replies plans your trip.</p></SecHead>
     <div class="offices">
       {
@@ -70,7 +70,7 @@ const offices: { title: string; photo: PhotoKey | null; address: string; phone: 
         ))
       }
     </div>
-  </section>
+  </div></section>
 
   <CloseBand photo="galleAerial" title="Talk to <em>the team.</em>" cta="Plan your trip" />
 </Base>

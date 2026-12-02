@@ -22,7 +22,7 @@ const included = vehicles.find((v) => v.slug === "comfort-car")?.included ?? [];
 >
   <PageHead title="Vehicles <em>and drivers.</em>" lede="Seven vehicles, from a tuk-tuk to a 45-seat coach, each with a licensed driver. Book one for a transfer, a day or the whole trip." />
 
-  <section class="wrap" style="padding-bottom:clamp(88px,11vw,160px)" aria-label="All vehicles">
+  <section class="wrap" style="padding-bottom:clamp(88px,11vw,160px)" aria-label="All vehicles"><div class="container">
     <div class="filters" style="margin-bottom:0">
       <div class="f-row" role="group" aria-labelledby="f-size">
         <b id="f-size">How many?</b>
@@ -44,21 +44,21 @@ const included = vehicles.find((v) => v.slug === "comfort-car")?.included ?? [];
         ))
       }
     </div>
-  </section>
+  </div></section>
 
   <Band photo="teaAerial" pos="50% 40%" title="The roads are slow, <em>the views are not.</em>" text="Distances look short on the map. We plan drives that stop in the right places, and put you on the train where the train is better." />
 
-  <section class="sect wrap">
+  <section class="sect wrap"><div class="container">
     <SecHead title="Ways <em>to book.</em>" />
     <ul class="rows">{WAYS_TO_BOOK.map(([k, v, w]) => <li><span class="k">{k}</span><span class="v">{v}</span><span class="w">{w}</span></li>)}</ul>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="Every car, van and coach <em>includes.</em>">
       <p>The <a href="/vehicles/tuk-tuk">tuk-tuk</a> and the <a href="/vehicles/safari-jeep">safari jeep</a> each list their own.</p>
     </SecHead>
     <ul class="every">{included.map((x) => <li><span>{x}</span><span class="muted" aria-hidden="true">✓</span></li>)}</ul>
-  </section>
+  </div></section>
 
   <Faq title="Vehicle <em>questions.</em>" items={FAQ_VEHICLES} />
 
