@@ -95,7 +95,7 @@ const isLink = (x: Inline): x is { text: string; href: string } => typeof x !== 
   image={{ url: n.image.src, alt: n.image.alt }}
   jsonLd={articleLd}
 >
-  <header class="art-head wrap narrow">
+  <header class="wrap"><div class="container art-head narrow">
     <h1 class="h1 intro"><span class="ln"><span set:html={titleHtml} /></span></h1>
     {n.standfirst && <p class="lede">{n.standfirst}</p>}
     <div class="art-meta">
@@ -103,13 +103,13 @@ const isLink = (x: Inline): x is { text: string; href: string } => typeof x !== 
       <span><time datetime={n.date}>{n.dateLabel}</time></span>
       <span>{n.author.name}</span>
     </div>
-  </header>
+  </div></header>
 
-  <div class="wrap art-hero">
+  <div class="wrap art-hero"><div class="container">
     <Frame photo={n.photo} eager sizes="100vw" widths={[768, 1280, 1920]} />
-  </div>
+  </div></div>
 
-  <article class="article wrap">
+  <article class="wrap"><div class="container article">
     {
       n.body.map((b, i) => {
         switch (b.type) {
@@ -161,12 +161,12 @@ const isLink = (x: Inline): x is { text: string; href: string } => typeof x !== 
       <p class="h4" style="margin:0;color:var(--ink)">Start from a tour</p>
       <div class="cardgrid" style="--n:2">{tours.map((t) => <TourCard tour={t} sizes="(max-width: 600px) 100vw, 380px" />)}</div>
     </div>
-  </article>
+  </div></article>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="More <em>notes.</em>"><a class="lnk" href="/blog">All travel notes <Ar /></a></SecHead>
     <div class="cardgrid" style="--n:3">{more.map((o) => <NoteCard note={o} />)}</div>
-  </section>
+  </div></section>
 
   <CloseBand photo={n.photo === "teaMist" ? "coconutHill" : "teaMist"} title="Plan it <em>with us.</em>" />
 </Base>

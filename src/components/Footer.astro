@@ -3,7 +3,7 @@ import { CONTACT, SOON, TOURS } from "@/data/site";
 import { SOCIALS } from "@/lib/socials";
 ---
 
-<footer class="ftr wrap">
+<footer class="wrap"><div class="container ftr">
   <div class="ftr-top">
     <div>
       <a class="wm" href="/">TRAVEDISE</a>
@@ -62,4 +62,4 @@ import { SOCIALS } from "@/lib/socials";
     <a href="/sitemap">Sitemap</a>
     <span class="ftr-soc">{SOCIALS.map((s) => <a href={s.href} rel="noopener" target="_blank">{s.name}</a>)}</span>
   </div>
-</footer>
+</div></footer>

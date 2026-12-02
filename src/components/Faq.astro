@@ -4,7 +4,7 @@ interface Props { title: string; items: [string, string][]; note?: string; top0?
 const { title, items, note, top0 = true } = Astro.props;
 ---
 
-<section class:list={["sect wrap", { top0 }]}>
+<section class:list={["sect wrap", { top0 }]}><div class="container">
   <div class="split faq-split">
     <div class="a">
       <h2 class="h2" set:html={title} />
@@ -21,4 +21,4 @@ const { title, items, note, top0 = true } = Astro.props;
       </div>
     </div>
   </div>
-</section>
+</div></section>

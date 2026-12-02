@@ -30,33 +30,33 @@ const others = groupTypes.filter((o) => o.slug !== g.slug);
     </div>
   </PageHead>
 
-  <div class="wrap art-hero" style="margin-top:0">
+  <div class="wrap art-hero" style="margin-top:0"><div class="container">
     <Frame src={g.image.src} alt={g.image.alt} pos={g.image.position} eager />
-  </div>
+  </div></div>
 
-  <section class="wrap" style="padding-top:clamp(40px,5vw,64px)" aria-label={`${g.name} at a glance`}>
+  <section class="wrap" style="padding-top:clamp(40px,5vw,64px)" aria-label={`${g.name} at a glance`}><div class="container">
     <dl class="facts" style={`--fc:${g.facts.length}`}>
       {g.facts.map((f, i) => <div><dt>{FACT_LABELS[i] ?? f.detail}</dt><dd>{f.value}<small>{f.detail}</small></dd></div>)}
     </dl>
-  </section>
+  </div></section>
 
-  <section class="sect wrap">
+  <section class="sect wrap"><div class="container">
     <SecHead title={emLast(g.suits.heading)}>{g.suits.body && <p>{g.suits.body}</p>}</SecHead>
     <ul class="every">{g.suits.points.map((p) => <li><span>{p}</span></li>)}</ul>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title={emLast(g.services.heading)}>{g.services.body && <p>{g.services.body}</p>}</SecHead>
     <div class="inc">{g.services.items.map((it) => <div><h3 class="h4">{it.title}</h3><p>{it.body}</p></div>)}</div>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title={emLast(g.shapes.heading)}>{g.shapes.lede && <p>{g.shapes.lede}</p>}</SecHead>
     <ul class="rows">{g.shapes.items.map((s) => <li><span class="k">{s.title}</span><span class="v">{s.body}</span><span class="w">{s.length}</span></li>)}</ul>
     <div class="plan-cta"><a class="btn ink big" href={enquire}>Plan this trip <Ar /></a></div>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="Other groups <em>we plan for.</em>"><a class="lnk" href="/group-vacations">All group trips <Ar /></a></SecHead>
     <ul class="tlist">
       {
@@ -72,7 +72,7 @@ const others = groupTypes.filter((o) => o.slug !== g.slug);
         ))
       }
     </ul>
-  </section>
+  </div></section>
 
   <Faq title={`Questions about <em>${esc(lowerFirst(g.name))}.</em>`} items={g.questions.map((q) => [q.q, q.a] as [string, string])} />
 

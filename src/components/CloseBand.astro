@@ -12,7 +12,7 @@ const phone = CONTACT.phones[1]!;
 <section class="close-band">
   <Frame bg photo={photo} pos={pos} />
   <div class="scrim"></div>
-  <div class="close-in wrap">
+  <div class="wrap"><div class="container close-in">
     <h2 class="d0" set:html={title} />
     <div class="acts">
       <a class="btn light big" href={href}>{cta} <Ar /></a>
@@ -20,5 +20,5 @@ const phone = CONTACT.phones[1]!;
     </div>
     <p class="micro on-photo">{MICRO}</p>
     <p class="contact">Or write to {CONTACT.email}</p>
-  </div>
+  </div></div>
 </section>

@@ -20,7 +20,7 @@ import { MICRO, PROOF, STEPS } from "@/data/site";
   <PageHead title="What we <em>do.</em>" lede="Four kinds of trip, planned by the same team in Galle and Bundeena, with our own vehicles and drivers on every one." />
 
   <section style="padding-bottom:clamp(88px,11vw,160px)">
-    <div class="wrap svc-blocks">
+    <div class="wrap"><div class="container svc-blocks">
       {
         SVC_DETAIL.map((s, i) => (
           <div class:list={["split", { r: i % 2 === 1 }]}>
@@ -37,27 +37,27 @@ import { MICRO, PROOF, STEPS } from "@/data/site";
           </div>
         ))
       }
-    </div>
+    </div></div>
   </section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="Also <em>on request.</em>" />
     <ul class="also">{ALSO.map(([b, s]) => <li><b>{b}</b><span>{s}</span></li>)}</ul>
-  </section>
+  </div></section>
 
   <Band photo="galleAerial" title="One team, <em>two offices.</em>" text="A desk in Galle and one in Bundeena, New South Wales. The person who plans your trip is the person you talk to, from the first email to the last airport run.">
     <a class="btn light" href="/about">About us <Ar /></a>
   </Band>
 
-  <section class="sect wrap">
+  <section class="sect wrap"><div class="container">
     <ul class="proof">{PROOF.map(([t, d]) => <li><h3 class="h4">{t}</h3><p>{d}</p></li>)}</ul>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="How planning <em>works.</em>" />
     <Steps items={STEPS} />
     <div class="plan-cta"><a class="btn ink big" href="/plan-your-trip">Plan your trip <Ar /></a><p class="micro">{MICRO}</p></div>
-  </section>
+  </div></section>
 
   <CloseBand photo="coconutHill" />
 </Base>

@@ -61,12 +61,12 @@ const tree = (list: Node[], depth = 0): string =>
 >
   <PageHead title="Sitemap" lede={`Every page on travedise.com, grouped the way the menus are. ${count(TREE) + 1} pages in all, this one included.`} />
 
-  <nav class="wrap" style="padding-bottom:clamp(64px,8vw,112px)" aria-label="Every page" set:html={tree(TREE)} />
+  <nav class="wrap" style="padding-bottom:clamp(64px,8vw,112px)" aria-label="Every page"><div class="container" set:html={tree(TREE)} /></nav>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="Photo <em>credits.</em>"><p>Some photos are free stock from Unsplash, used until our own shoot. Each one links to its Unsplash page.</p></SecHead>
     <ul class="credits">
       {stockCredits.map((c) => <li><a href={c.href} target="_blank" rel="noopener">{c.alt}</a></li>)}
     </ul>
-  </section>
+  </div></section>
 </Base>

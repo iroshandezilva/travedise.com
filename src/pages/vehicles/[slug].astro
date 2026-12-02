@@ -29,16 +29,16 @@ const others = vehicles.filter((o) => o.slug !== v.slug);
     </div>
   </PageHead>
 
-  <section class="wrap" aria-label={`${v.name} at a glance`}>
+  <section class="wrap" aria-label={`${v.name} at a glance`}><div class="container">
     <dl class="facts" style="--fc:3">
       <div><dt>Seats</dt><dd>{v.seatsLabel}</dd></div>
       <div><dt>Luggage</dt><dd>{v.bags}</dd></div>
       <div><dt>Model</dt><dd>{v.models}</dd></div>
     </dl>
-  </section>
+  </div></section>
 
   <section class="sect">
-    <div class="wrap svc-blocks">
+    <div class="wrap"><div class="container svc-blocks">
       <div class="split">
         <div class="a"><Frame photo={VEHICLE_PHOTO[v.slug] ?? null} empty="Photo to come" sizes="(max-width: 860px) 100vw, 50vw" /></div>
         <div class="b">
@@ -48,25 +48,25 @@ const others = vehicles.filter((o) => o.slug !== v.slug);
           <div class="acts"><a class="btn ink" href={book}>Book the {lowerFirst(v.name)} <Ar /></a></div>
         </div>
       </div>
-    </div>
+    </div></div>
   </section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title={`Why the <em>${lower}.</em>`} />
     <ul class="cols3">{v.features.map((f) => <li><h3 class="h4">{f.title}</h3><p>{f.body}</p></li>)}</ul>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="What the hire <em>includes.</em>" />
     <ul class="every">{v.included.map((x) => <li><span>{x}</span><span class="muted" aria-hidden="true">✓</span></li>)}</ul>
-  </section>
+  </div></section>
 
-  <section class="sect wrap top0">
+  <section class="sect wrap top0"><div class="container">
     <SecHead title="Other <em>vehicles.</em>"><a class="lnk" href="/vehicles">All vehicles <Ar /></a></SecHead>
     <ul class="rows">
       {others.map((o) => <li><span class="k"><a href={`/vehicles/${o.slug}`}>{o.name}</a></span><span class="v">{o.short}</span><span class="w">{o.seatsLabel}</span></li>)}
     </ul>
-  </section>
+  </div></section>
 
   <Faq title={`Questions about <em>the ${lower}.</em>`} items={v.questions.map((q) => [q.q, q.a] as [string, string])} />
 
