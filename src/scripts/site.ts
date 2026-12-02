@@ -25,34 +25,123 @@ root.style.setProperty("--bleed", ".5");
 /* Header: see-through over a photo hero, white after it; hides while scrolling down */
 const hdr = $("#hdr");
 const hero = $("main > .hero:first-child, main > .phero:first-child");
-const mnav = $("#mnav"), menuBtn = $<HTMLButtonElement>("#menuBtn");
+const mnav = $("#mnav"), menuBtn = $<HTMLButtonElement>("#menuBtn"), mbody = $("#mnavBody");
+const scrim = $("#megaScrim");
 let lastY = 0;
 const menuOpen = () => !!mnav && !mnav.hidden;
-function closeDropdowns(except?: Element) {
-  $$(".nav-i.open").forEach((n) => { if (n !== except) { n.classList.remove("open"); n.querySelector("button")?.setAttribute("aria-expanded", "false"); } });
+const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+/* Mega menu (desktop): one panel per section. Hovering or focusing an item on the left swaps
+   the links and the photo beside it. */
+let mega: HTMLElement | null = null;
+let megaT = 0, megaAt = 0;
+const megaBtns = $$<HTMLButtonElement>("[data-mega-btn]");
+function setMega(id: string | null) {
+  clearTimeout(megaT);
+  mega = null;
+  megaBtns.forEach((b) => b.setAttribute("aria-expanded", String(b.dataset.megaBtn === id)));
+  $$(".mega").forEach((p) => {
+    const on = p.dataset.mega === id;
+    p.classList.toggle("open", on);
+    p.inert = !on;
+    if (on) mega = p;
+  });
+  if (id) megaAt = Date.now();
+  hdr?.classList.toggle("mega-on", !!mega);
+  scrim?.classList.toggle("on", !!mega);
+  onScroll();
+}
+megaBtns.forEach((b) => {
+  const id = b.dataset.megaBtn!;
+  b.addEventListener("click", () => {
+    const open = b.getAttribute("aria-expanded") === "true";
+    // A hover just opened it: the click that follows should not close it again.
+    if (open && Date.now() - megaAt < 400) return;
+    setMega(open ? null : id);
+  });
+  if (fine) b.addEventListener("pointerenter", () => { clearTimeout(megaT); megaT = window.setTimeout(() => setMega(id), mega ? 0 : 90); });
+});
+if (fine && hdr) {
+  hdr.addEventListener("pointerleave", () => { clearTimeout(megaT); if (mega) megaT = window.setTimeout(() => setMega(null), 220); });
+  hdr.addEventListener("pointerenter", () => { if (mega) clearTimeout(megaT); });
+  $$(".navpill a, #hdr > a").forEach((a) => a.addEventListener("pointerenter", () => { if (mega) { clearTimeout(megaT); megaT = window.setTimeout(() => setMega(null), 150); } }));
+}
+hdr?.addEventListener("focusout", (e) => { if (mega && !hdr.contains(e.relatedTarget as Node | null)) setMega(null); });
+scrim?.addEventListener("click", () => setMega(null));
+$$(".mega").forEach((p) => {
+  const items = $$<HTMLAnchorElement>(".mega-pi", p);
+  const show = (a: HTMLAnchorElement) => items.forEach((x) => {
+    const on = x === a;
+    x.classList.toggle("on", on);
+    const pv = document.getElementById(x.dataset.pv || "");
+    if (pv) pv.hidden = !on;
+  });
+  items.forEach((a) => {
+    a.addEventListener("focus", () => show(a));
+    if (fine) a.addEventListener("pointerenter", () => show(a));
+  });
+  p.addEventListener("click", (e) => { if ((e.target as Element).closest("a")) setMega(null); });
+});
+
+/* Phone menu: a drill-down. Each level replaces the one before; the back button names the
+   level it returns to. Opening the menu always starts at the first level. */
+const openers: Record<string, HTMLElement> = {};
+function showLevel(id: string, dir: 1 | -1 | 0) {
+  const next = document.getElementById(id);
+  if (!next) return;
+  $$("[data-lv]").forEach((l) => (l.hidden = l !== next));
+  if (mbody) mbody.scrollTop = 0;
+  if (!dir) return;
+  const frames = !motion()
+    ? [{ opacity: 0 }, { opacity: 1 }]
+    : dir > 0
+      ? [{ transform: "translateX(100%)" }, { transform: "none" }]
+      : [{ transform: "translateX(-30%)", opacity: 0 }, { transform: "none", opacity: 1 }];
+  next.animate(frames, { duration: motion() ? 280 : 150, easing: "cubic-bezier(.22,1,.36,1)" });
 }
 function setMenu(open: boolean) {
   if (!mnav || !menuBtn) return;
   mnav.hidden = !open;
   menuBtn.setAttribute("aria-expanded", String(open));
-  menuBtn.textContent = open ? "Close" : "Menu";
+  menuBtn.setAttribute("aria-label", open ? "Close the menu" : "Open the menu");
   document.body.style.overflow = open ? "hidden" : "";
+  hdr?.classList.toggle("menu-on", open);
+  if (open) {
+    $$("[data-go]").forEach((b) => b.setAttribute("aria-expanded", "false"));
+    showLevel("mlv-root", 0);
+  }
   onScroll();
 }
-const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-$$("[data-dd]").forEach((n) => {
-  const b = n.querySelector("button")!;
-  let t = 0;
-  const set = (on: boolean) => { closeDropdowns(n); n.classList.toggle("open", on); b.setAttribute("aria-expanded", String(on)); };
-  b.addEventListener("click", () => set(!n.classList.contains("open")));
-  if (fine) {
-    n.addEventListener("pointerenter", () => { clearTimeout(t); set(true); });
-    n.addEventListener("pointerleave", () => { t = window.setTimeout(() => set(false), 160); });
+$$<HTMLButtonElement>("[data-go]").forEach((b) => b.addEventListener("click", () => {
+  const id = b.dataset.go!;
+  openers[id] = b;
+  b.setAttribute("aria-expanded", "true");
+  showLevel(id, 1);
+  document.getElementById(id)?.querySelector<HTMLElement>("[data-back]")?.focus();
+}));
+$$<HTMLButtonElement>("[data-back]").forEach((b) => b.addEventListener("click", () => {
+  const lv = b.closest<HTMLElement>("[data-lv]")!;
+  showLevel(lv.dataset.parent!, -1);
+  const from = openers[lv.id];
+  from?.setAttribute("aria-expanded", "false");
+  from?.focus();
+}));
+mnav?.addEventListener("click", (e) => { if ((e.target as Element).closest("a")) setMenu(false); });
+menuBtn?.addEventListener("click", () => setMenu(!menuOpen()));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (mega) { const b = $<HTMLButtonElement>(`[data-mega-btn="${mega.dataset.mega}"]`); setMega(null); b?.focus(); }
+    if (menuOpen()) { setMenu(false); menuBtn?.focus(); }
+  }
+  // Keep Tab inside the open phone menu (the close button plus the menu itself).
+  if (e.key === "Tab" && menuOpen() && mnav && menuBtn) {
+    const els = [menuBtn, ...$$<HTMLElement>("a[href], button", mnav).filter((el) => el.offsetParent !== null)];
+    const i = els.indexOf(document.activeElement as HTMLElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); els[els.length - 1]!.focus(); }
+    else if (!e.shiftKey && (i === els.length - 1 || i === -1)) { e.preventDefault(); els[0]!.focus(); }
   }
 });
-menuBtn?.addEventListener("click", () => setMenu(!menuOpen()));
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDropdowns(); if (menuOpen()) { setMenu(false); menuBtn?.focus(); } } });
-document.addEventListener("click", (e) => { if (!(e.target as Element).closest(".nav-i")) closeDropdowns(); });
+document.addEventListener("click", (e) => { if (mega && !(e.target as Element).closest("#hdr")) setMega(null); });
 
 /* Scroll: header state and a gentle parallax on photos */
 const px = $$(".frame .px, .band > .px, .phero > .px, .close-band > .px");
@@ -61,9 +150,9 @@ function onScroll() {
   const vh = innerHeight, y = scrollY;
   if (hdr) {
     const heroH = hero ? hero.offsetHeight : 0;
-    hdr.classList.toggle("solid", menuOpen() || !hero || y > heroH - 90);
-    if (!menuOpen() && y > lastY + 2 && y > Math.max(heroH, vh * 0.5)) hdr.classList.add("away");
-    else if (y < lastY - 2 || y < 80 || menuOpen()) hdr.classList.remove("away");
+    hdr.classList.toggle("solid", menuOpen() || !!mega || !hero || y > heroH - 90);
+    if (!menuOpen() && !mega && y > lastY + 2 && y > Math.max(heroH, vh * 0.5)) hdr.classList.add("away");
+    else if (y < lastY - 2 || y < 80 || menuOpen() || mega) hdr.classList.remove("away");
     root.classList.toggle("hdr-away", hdr.classList.contains("away"));
   }
   lastY = y;
